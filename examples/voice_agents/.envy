@@ -1,0 +1,18 @@
+# LiveKit Configuration (REQUIRED)
+LIVEKIT_URL=wss://your-livekit-server.com
+LIVEKIT_API_KEY=your-api-key
+LIVEKIT_API_SECRET=your-api-secret
+
+clear
+# OpenAI (for LLM) - REQUIRED
+OPENAI_API_KEY=your-openai-api-key
+
+# Deepgram (for STT) - REQUIRED
+DEEPGRAM_API_KEY=your-deepgram-api-key
+
+# Cartesia (for TTS) - REQUIRED
+CARTESIA_API_KEY=your-cartesia-api-key
+
+# Filler Filter Configuration (OPTIONAL)
+# Default: uh,umm,hmm,haan
+IGNORED_WORDS=uh,umm,hmm,haan
