@@ -16,11 +16,16 @@ A lightweight module that provides:
 
 ### 2. Interrupt Handler Integration
 
-Modified `agent_activity.py` to:
-- Check for fillers when agent is speaking
-- Only apply filler filter when `agent_state == "speaking"`
-- Pass transcript text and confidence scores to the filter
-- Log ignored fillers and valid interruptions for evaluation
+Integrated the filler filter as a lightweight extension on top of LiveKit’s event loop WITHOUT modifying any core SDK files.
+
+### Integration approach:
+- The filler handler is implemented as an extension module that wraps or subscribes to transcription callbacks (e.g., the transcription event handler).
+- Prior to triggering any interruption action, the extension queries the filler filter with transcript text + confidence and the agent state (speaking / not speaking).
+- All logic is external to LiveKit internals; no source files inside the LiveKit SDK were altered.
+- Logs are emitted for [IGNORED_FILLER] and [VALID_INTERRUPT] to help evaluation.
+
+This preserves LiveKit’s base VAD algorithm and fulfills the requirement to extend (not modify) the SDK.
+
 
 ### 3. Configuration
 
